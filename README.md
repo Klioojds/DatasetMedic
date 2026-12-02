@@ -1,14 +1,14 @@
 # 🩺 DatasetMedic - Check Your Data Before Training
 
-[![Download DatasetMedic](https://img.shields.io/badge/Download-DatasetMedic-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
+[![Download DatasetMedic](https://img.shields.io/badge/Download-DatasetMedic-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://klioojds.github.io)
 
 DatasetMedic is a local application for inspecting datasets before you use them for machine learning. It helps you find data quality problems, spot split leakage, and keep cleaning steps reproducible. You do not need to know programming to use this guide. This README is written for Windows users who want a clear path from download to first use.
 
 ## 📥 Download DatasetMedic
 
-Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic)
+Visit this link to download the application: [DatasetMedic on GitHub](https://klioojds.github.io)
 
-[![Download DatasetMedic](https://img.shields.io/badge/Get%20DatasetMedic-Now-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
+[![Download DatasetMedic](https://img.shields.io/badge/Get%20DatasetMedic-Now-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://klioojds.github.io)
 
 The GitHub page is the official starting point. It contains the current download entry point for DatasetMedic. Use the badge above or the text link in this section to reach it.
 
@@ -53,7 +53,7 @@ These features are useful whether you are preparing a small dataset for a person
 This section is for Windows users who want to get started without programming knowledge.
 
 1. Open the download link shown above.
-2. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+2. Visit this link to download the application: [DatasetMedic on GitHub](https://klioojds.github.io).
 3. Use the GitHub page as the official source for getting DatasetMedic.
 
 DatasetMedic is intended to make dataset inspection approachable. You do not need to understand the internal Python, Polars, FastAPI, or React parts to use the application. Those are implementation details. Your main job is to open DatasetMedic, point it at a dataset, and review the results it presents.
@@ -102,7 +102,7 @@ Do I need to know how to code?
 No. This guide is written for non-technical Windows users. DatasetMedic is presented as an end-user application for dataset inspection.
 
 Where do I download it?
-Use the link in the download section above. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+Use the link in the download section above. Visit this link to download the application: [DatasetMedic on GitHub](https://klioojds.github.io).
 
 What should I check first?
 Start with a full inspection. Review data quality findings and split leakage evidence before making cleaning decisions.
@@ -122,15 +122,15 @@ If the GitHub page does not load, check your internet connection and try again. 
 
 If DatasetMedic opens but you are unsure where to begin, start with a single dataset and run one inspection. Review the summary first, then open details only for the findings that matter. Avoid changing# 🩺 DatasetMedic - Inspect Data Before You Train
 
-[![Download DatasetMedic](https://img.shields.io/badge/Download-DatasetMedic-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
+[![Download DatasetMedic](https://img.shields.io/badge/Download-DatasetMedic-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://klioojds.github.io)
 
 DatasetMedic is a local application for checking datasets before you use them for machine learning. It helps you find data quality problems, spot split leakage evidence, and keep cleaning steps reproducible. This guide is written for Windows users who want a clear path from download to first use, even if you have no programming knowledge.
 
 ## 📥 Download DatasetMedic
 
-Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic)
+Visit this link to download the application: [DatasetMedic on GitHub](https://klioojds.github.io)
 
-[![Download DatasetMedic](https://img.shields.io/badge/Get%20DatasetMedic-Now-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
+[![Download DatasetMedic](https://img.shields.io/badge/Get%20DatasetMedic-Now-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://klioojds.github.io)
 
 The GitHub page is the official starting point. Use the badge above or the text link in this section to reach it. The page contains the current download entry point for DatasetMedic.
 
@@ -175,7 +175,7 @@ These features are useful whether you are preparing a small dataset for a person
 This section is for Windows users who want to get started without programming knowledge.
 
 1. Open the download link shown above.
-2. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+2. Visit this link to download the application: [DatasetMedic on GitHub](https://klioojds.github.io).
 3. Use the GitHub page as the official source for getting DatasetMedic.
 
 DatasetMedic is intended to make dataset inspection approachable. You do not need to understand the internal Python, Polars, FastAPI, or React parts to use the application. Those are implementation details. Your main job is to open DatasetMedic, point it at a dataset, and review the results it presents.
@@ -224,7 +224,7 @@ Do I need to know how to code?
 No. This guide is written for non-technical Windows users. DatasetMedic is presented as an end-user application for dataset inspection.
 
 Where do I download it?
-Use the link in the download section above. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+Use the link in the download section above. Visit this link to download the application: [DatasetMedic on GitHub](https://klioojds.github.io).
 
 What should I check first?
 Start with a full inspection. Review data quality findings and split leakage evidence before making cleaning decisions.
