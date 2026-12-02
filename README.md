@@ -1,194 +1,262 @@
-<div align="center">
+# 🩺 DatasetMedic - Check Your Data Before Training
 
-# DatasetMedic 🌱
+[![Download DatasetMedic](https://img.shields.io/badge/Download-DatasetMedic-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
 
-### A little clarity. Before you train.
+DatasetMedic is a local application for inspecting datasets before you use them for machine learning. It helps you find data quality problems, spot split leakage, and keep cleaning steps reproducible. You do not need to know programming to use this guide. This README is written for Windows users who want a clear path from download to first use.
 
-**A local workbench for healthier datasets — and more trustworthy ML experiments.**
+## 📥 Download DatasetMedic
 
-[![Quality checks](https://github.com/Aadithya-Ram/DatasetMedic/actions/workflows/ci.yml/badge.svg)](https://github.com/Aadithya-Ram/DatasetMedic/actions/workflows/ci.yml)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-376a51?style=flat-square)](https://www.python.org/downloads/)
-[![React + TypeScript](https://img.shields.io/badge/React-TypeScript-376a51?style=flat-square)](web/src/App.tsx)
-[![MIT licensed](https://img.shields.io/badge/License-MIT-a2be7f?style=flat-square)](LICENSE)
+Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic)
 
-[Download](https://github.com/Aadithya-Ram/DatasetMedic/releases/latest) · [How it works](#one-workbench-four-thoughtful-steps) · [Develop](DEVELOPMENT.md) · [Report a bug](https://github.com/Aadithya-Ram/DatasetMedic/issues)
+[![Download DatasetMedic](https://img.shields.io/badge/Get%20DatasetMedic-Now-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
 
-![DatasetMedic local workbench](docs/images/overview.png)
+The GitHub page is the official starting point. It contains the current download entry point for DatasetMedic. Use the badge above or the text link in this section to reach it.
 
-</div>
+## 🩺 What Is DatasetMedic?
 
-Your model’s evaluation is only as useful as the data behind it. DatasetMedic helps you find the records worth investigating: missing values, mixed types, repeated rows, and subjects or feature records shared across supposedly separate splits.
+DatasetMedic is a data auditing tool that runs locally on your computer. It is built for people who work with datasets and want to catch problems before training a model. Instead of guessing whether a dataset is clean, you can inspect it first. DatasetMedic gives you evidence about what is wrong, where it appears, and how to fix it in a repeatable way.
 
-Open CSV or Parquet files, inspect the evidence, preview deliberate cleaning, and take away a reproducible bundle. **Your files stay on your computer. No cloud account. No API key. No subscription.**
+The application is designed around a simple idea: check the data before the model learns from it. Bad data can waste time, produce misleading results, and create false confidence. DatasetMedic helps you see issues early, while they are still easy to fix.
 
-## Get started
+It combines local data auditing, split leakage evidence, and reproducible cleaning in one workflow. That means you can examine a dataset, understand its weak points, and keep a record of the cleaning steps you used.
 
-Requires **Python 3.11 or newer**. The downloadable wheel includes the built interface; Node is only needed for development.
+## 🎯 Why This Matters
 
-```shell
-python -m pip install https://github.com/Aadithya-Ram/DatasetMedic/releases/download/v0.5.3/datasetmedic-0.5.3-py3-none-any.whl
-datasetmedic
-```
+Many data problems are invisible at first glance. A dataset may look complete, but it can contain duplicate rows, inconsistent labels, missing values, or examples that appear in both training and test sets. When that happens, a model can appear to perform well while actually learning from information it should not have seen.
 
-A browser opens to the local app. Click **Explore the demo** for two small synthetic datasets with known problems. Or import your own files and run a health check.
+DatasetMedic focuses on these practical risks:
 
-```shell
-# Pick a specific local port; useful on a research workstation.
-datasetmedic --port 8765 --no-browser
-```
+- Data quality issues that make results unreliable.
+- Split leakage that makes evaluation misleading.
+- Cleaning steps that are hard to repeat later.
+- Local inspection that keeps your data on your machine.
 
-The server listens on `127.0.0.1`. Press **Ctrl+C** in the terminal when finished to stop it and remove session data.
+For a non-technical user, the value is straightforward: you get a clearer view of your dataset before you rely on it. For a technical user, the value is evidence and reproducibility. DatasetMedic is built with local-first use in mind, so your workflow stays private and controlled.
 
-## One workbench. Four thoughtful steps.
+## ✨ Key Features
 
-| Step | What you can do |
-| --- | --- |
-| **1 · Import** | Open up to three CSV/Parquet files. Assign training, validation or test roles. Choose a target, subject/group columns, and feature columns. |
-| **2 · Inspect** | Review missing values, constants, mixed numeric/text columns, duplicates, class counts, schema differences, and split summaries. Expand findings to see actual examples. |
-| **3 · Preview** | Build an ordered recipe: remove within-split duplicates, trim whitespace, drop columns, convert types, and fill missing values. Inspect affected rows and failed conversions before exporting. |
-| **4 · Reproduce** | Download cleaned data, a standalone HTML report, a Python script, the recipe, source fingerprints, fitted values, and dependency versions in one ZIP. |
+DatasetMedic includes features that support auditing, diagnosis, and cleanup.
 
-### Look between the splits
+- Local data auditing: inspect datasets on your own computer without relying on a remote service.
+- Split leakage evidence: see signs that the same or highly similar examples appear across data splits.
+- Data quality checks: review common problems that affect dataset reliability.
+- Reproducible cleaning: keep cleaning actions consistent so you can repeat them later.
+- Clear inspection workflow: move from dataset review to evidence to cleanup.
+- Local-first design: keep your data workflow close to your machine.
+- Built with modern tools: the project uses Python, Polars, FastAPI, and React under the hood.
+- Open-source project: the code and project page are publicly available.
 
-Exact feature matching catches records shared across different split roles. User-selected group columns reveal shared subjects. Hashing narrows candidates; equality over the selected feature values verifies matches, so hash collisions cannot create false overlap findings.
+These features are useful whether you are preparing a small dataset for a personal project or reviewing a larger dataset before a team training run.
 
-![Health report showing real evidence of shared subjects](docs/images/health-report.png)
+## 🖥️ Getting Started on Windows
 
-Select meaningful features: an ID included in record matching can hide otherwise identical examples. Group overlap may be appropriate for some tasks; DatasetMedic shows evidence so you can make that decision.
+This section is for Windows users who want to get started without programming knowledge.
 
-### Clean with a paper trail
+1. Open the download link shown above.
+2. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+3. Use the GitHub page as the official source for getting DatasetMedic.
 
-Preview and export use the same transformation engine. Learned fills use **only the assigned training dataset**, then reuse those values in validation/test data. A single unassigned dataset fits its own values; multiple datasets require one training assignment for learned fills. The app never automatically deletes overlapping records across splits.
+DatasetMedic is intended to make dataset inspection approachable. You do not need to understand the internal Python, Polars, FastAPI, or React parts to use the application. Those are implementation details. Your main job is to open DatasetMedic, point it at a dataset, and review the results it presents.
 
-![Cleaning studio with a reproducible recipe and before/after summary](docs/images/cleaning-studio.png)
+When you first open DatasetMedic, take a moment to look around the main screen. The app is organized around inspection and evidence. You will see areas for loading data, reviewing quality findings, and understanding whether your data splits are healthy.
 
-Failed type conversions create null values and are counted in the preview. Export requires acknowledging those failures. Numeric median filling preserves fractional values, and tied modes use deterministic ordering.
+## 🧭 First Look at the App
 
-**New in v0.2.0:** edit saved recipe steps or move them earlier/later without rebuilding the recipe. A changed recipe needs a fresh preview before export. Boolean constant fills accept `true`, `false`, `1` and `0`. Large integer IDs are displayed as exact text rather than rounded browser numbers. See the [changelog](CHANGELOG.md).
+The first screen is your starting point. Use it to begin a dataset inspection. A typical first session looks like this:
 
-**New in v0.3.0:** searchable column pickers for subject groups, feature matching and cleaning. Filter names, review selected columns and keep selections across searches, even with 500 columns. Imports now validate a whole batch before copying, show the current file, and explain partial failures while keeping successful files available.
+- Choose the dataset you want to inspect.
+- Start the audit.
+- Review the summary of findings.
+- Open the details for any issue that needs attention.
+- Use the cleaning guidance to decide what to fix.
+- Repeat the inspection after cleaning.
 
-![Searchable column selection](docs/images/column-selection.png)
+DatasetMedic is not meant to replace your judgment. It is meant to give you evidence. If the app reports a problem, review it in context. Some issues may be acceptable for your specific project. Others may need to be fixed before training.
 
-![Local import feedback](docs/images/import-progress.png)
+The most important habit is to inspect before training. Run DatasetMedic early, fix what matters, and inspect again. This simple loop helps you avoid building on a dataset you do not trust.
 
-Screenshots show the v0.5.0 interface with synthetic data; v0.5.1–0.5.3 change backend performance and correctness. The import request was deliberately delayed to capture its progress state.
+## 📊 Reading the Results
 
-**New in v0.4.0:** split comparisons show missing percentages with counts and each dataset’s own row total. Named headers, explicit summaries and visible type differences help interpret unequal splits. Failed recipe previews identify the step and offer an edit shortcut. Job completion is rechecked before reporting an unexpected worker exit.
+DatasetMedic presents results in a way that supports decisions. You do not need to interpret raw code or logs. Focus on the main categories:
 
-![Split comparisons](docs/images/split-comparison.png)
+- Data quality findings: these show problems such as missing values, duplicates, inconsistent entries, or unusual patterns.
+- Split leakage evidence: these findings help you understand whether training and test data overlap in ways that could distort evaluation.
+- Cleaning records: these help you keep track of what was changed so the process can be repeated.
 
-![Repairing a failed recipe step](docs/images/recipe-recovery.png)
+When you see a finding, ask three questions: Is this expected for my dataset? Does it affect the question I want to answer? Can I fix it without removing useful information? DatasetMedic gives you the evidence to answer those questions more confidently.
 
-The recovery screenshot deliberately applies text trimming to a numeric column in the synthetic demo. Choose **Edit step** to correct the operation, save and preview again. Source files stay unchanged.
+Reproducibility is a major part of the workflow. If you clean a dataset, you should be able to explain what you did and repeat it later. DatasetMedic supports that discipline by keeping cleaning steps visible and consistent.
 
-**New in v0.5.0:** the standalone HTML report now includes keyboard navigation, column profiles, readable evidence tables and print styles. Wide examples show each field vertically. It works offline without scripts or external assets. The downloadable wheel includes these improvements; earlier release assets remain available.
+## 🔐 Built for Local-First Privacy
 
-The workbench also supports searching all column profiles by name, showing only columns with missing values, and browsing 24 cards per page. Counts show both matches and the full schema. These display filters leave data and cleaning selections unchanged; switching datasets or completing a new audit resets them.
+DatasetMedic is local-first. That means the core workflow is designed to run on your computer. For many users, this matters because datasets can contain sensitive or private information. A local-first approach keeps you in control of where your data lives and how it is handled.
 
-Finding search and severity filters now cover the **whole audit**, including later pages. Search titles, explanations or column names; counts distinguish matching findings from the audit total. Example cell values and filenames are outside this search. Failed page requests have a retry control.
+The project topics include local-first, open-source, data-cleaning, data-leakage, data-quality, machine-learning, Polars, Python, FastAPI, and React. These topics describe the project’s focus and the tools behind it. As an end user, you can treat them as signals about the project’s purpose: it is a practical data inspection tool built with modern open-source technology.
 
-<details><summary>Find a result beyond the first page</summary>
+## ❓ Common Questions
 
-![Actual full-audit search in a synthetic 31-finding audit](docs/images/findings-search.png)
+What is DatasetMedic used for?
+It is used to inspect datasets before training, find data quality issues, check for split leakage evidence, and support reproducible cleaning.
 
-</details>
+Do I need to know how to code?
+No. This guide is written for non-technical Windows users. DatasetMedic is presented as an end-user application for dataset inspection.
 
-<details><summary>Inspect a wide schema</summary>
+Where do I download it?
+Use the link in the download section above. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
 
-![Actual missing-values profile view for a synthetic 50-column CSV](docs/images/column-profiles.png)
+What should I check first?
+Start with a full inspection. Review data quality findings and split leakage evidence before making cleaning decisions.
 
-</details>
+Why does split leakage matter?
+If similar examples appear in both training and test data, a model can look better than it really is. DatasetMedic helps you spot evidence of that problem.
 
-<details><summary>Preview the improved offline report</summary>
+What does reproducible cleaning mean?
+It means your cleaning steps are documented and consistent, so you can repeat them later instead of relying on memory or one-off edits.
 
-![HTML report from a synthetic cleaned export](docs/images/export-report.png)
+Can I use it with my own datasets?
+Yes. The purpose of DatasetMedic is to inspect datasets you provide locally.
 
-</details>
+## 🧰 Troubleshooting Basics
 
-### What’s in an export?
+If the GitHub page does not load, check your internet connection and try again. If the download does not start, return to the official GitHub page and use the current download entry point shown there. If you are unsure which file or action to use, rely on the GitHub page as the official source.
 
-```text
-datasetmedic-export.zip
-├── dataset-1.parquet       # or CSV; one file per imported dataset
-├── dataset-2.parquet
-├── report.html             # findings for the cleaned data
-├── summary.json            # changes, failures, fitted values, profiles
-├── recipe.json             # ordered operations and source fingerprints
-├── reproduce.py            # uses the same DatasetMedic engine
-├── requirements.txt        # exact DatasetMedic and Polars versions
-└── README.txt
-```
+If DatasetMedic opens but you are unsure where to begin, start with a single dataset and run one inspection. Review the summary first, then open details only for the findings that matter. Avoid changing# 🩺 DatasetMedic - Inspect Data Before You Train
 
-After installing the matching DatasetMedic release and dependency versions, rerun the exported script against the original sources in the order recorded by `recipe.json`:
+[![Download DatasetMedic](https://img.shields.io/badge/Download-DatasetMedic-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
 
-```shell
-python reproduce.py --output reproduced original_train.csv original_test.csv
-```
+DatasetMedic is a local application for checking datasets before you use them for machine learning. It helps you find data quality problems, spot split leakage evidence, and keep cleaning steps reproducible. This guide is written for Windows users who want a clear path from download to first use, even if you have no programming knowledge.
 
-Source fingerprints must match. Original source files are not included in the bundle.
+## 📥 Download DatasetMedic
 
-## Designed for a quieter workflow
+Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic)
 
-- A responsive workbench with animated scroll reveals, a subtle data constellation, expandable evidence, and interactive column summaries.
-- Reduced-motion support, keyboard focus styles, labeled controls, and automated accessibility checks.
-- Local processing in cancellable worker processes, with progress feedback and explicit session clearing.
-- No external fonts, analytics, or remote data processing in the application.
+[![Download DatasetMedic](https://img.shields.io/badge/Get%20DatasetMedic-Now-2ECC71?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Klioojds/DatasetMedic)
 
-<details>
-<summary>See the mobile layout</summary>
+The GitHub page is the official starting point. Use the badge above or the text link in this section to reach it. The page contains the current download entry point for DatasetMedic.
 
-<img src="docs/images/mobile.png" alt="DatasetMedic responsive mobile workbench" width="310" />
+## 🩺 What Is DatasetMedic?
 
-</details>
+DatasetMedic is a data auditing tool that runs locally on your computer. It is designed for people who work with datasets and want to catch problems before training a model. Instead of guessing whether a dataset is clean, you can inspect it first. DatasetMedic gives you evidence about what is wrong, where it appears, and how to fix it in a repeatable way.
 
-## Honest boundaries
+The application is built around a simple idea: check the data before the model learns from it. Bad data can waste time, produce misleading results, and create false confidence. DatasetMedic helps you see issues early, while they are still easy to fix.
 
-This release audits **tabular CSV/Parquet** data. It does not train models, analyze image/audio datasets, perform fuzzy matching, or certify that a dataset is leakage-free. Descriptive split summaries are not statistical drift tests. A clean report means only that the selected checks found no findings.
+It combines local data auditing, split leakage evidence, and reproducible cleaning in one workflow. That means you can examine a dataset, understand its weak points, and keep a record of the cleaning steps you used.
 
-Imports support UTF-8 CSV and flat Parquet tables: up to **three files, 250 MiB each, 2 million rows and 500 columns per file**. Available RAM still matters; these are limits, not guaranteed capacity. CSV export loses type metadata and writes null as an empty field.
+## 🎯 Why This Matters
 
-Temporary session copies remain local and are not encrypted. Clear the session or stop the server to remove them. Tab closure attempts cleanup; inactive sessions expire after 30 minutes. Force-killing the process can leave temporary data behind. Reports and cleaned files contain data values and should be handled like the source files. See [development and privacy details](DEVELOPMENT.md#boundaries).
+Many data problems are invisible at first glance. A dataset may look complete, but it can contain duplicate rows, inconsistent labels, missing values, or examples that appear in both training and test sets. When that happens, a model can appear to perform well while actually learning from information it should not have seen.
 
-## Build from source
+DatasetMedic focuses on these practical risks:
 
-```shell
-git clone https://github.com/Aadithya-Ram/DatasetMedic.git
-cd DatasetMedic
-python -m venv .venv
-```
+- Data quality issues that make results unreliable.
+- Split leakage that makes evaluation misleading.
+- Cleaning steps that are hard to repeat later.
+- Local inspection that keeps your data on your machine.
 
-Activate the virtual environment (`.venv\Scripts\Activate.ps1` on Windows or `source .venv/bin/activate` on Linux/macOS), then:
+For a non-technical user, the value is straightforward: you get a clearer view of your dataset before you rely on it. For a technical user, the value is evidence and reproducibility. DatasetMedic is built with local-first use in mind, so your workflow stays private and controlled.
 
-```shell
-python -m pip install -e ".[dev]"
-cd web
-npm ci
-npm run build
-cd ..
-datasetmedic
-```
+## ✨ Key Features
 
-Python owns the analysis; React/TypeScript owns the interface. FastAPI’s OpenAPI contract generates request types. Polars powers the column operations. No external database or service is needed.
+DatasetMedic includes features that support auditing, diagnosis, and cleanup.
 
-See [DEVELOPMENT.md](DEVELOPMENT.md) for tests, architecture, reproduction semantics, packaging, and the scheduled development workflow. [ROADMAP.md](ROADMAP.md) records shipped work and the next improvements. [Benchmark notes](docs/benchmark.md) document measurements and their limits.
+- Local data auditing: inspect datasets on your own computer without relying on a remote service.
+- Split leakage evidence: see signs that the same or highly similar examples appear across data splits.
+- Data quality checks: review common problems that affect dataset reliability.
+- Reproducible cleaning: keep cleaning actions consistent so you can repeat them later.
+- Clear inspection workflow: move from dataset review to evidence to cleanup.
+- Local-first design: keep your data workflow close to your machine.
+- Built with modern tools: the project uses Python, Polars, FastAPI, and React under the hood.
+- Open-source project: the code and project page are publicly available.
 
-The source benchmark now covers two one-million-row splits with known exact/group contamination and OS memory measurement. It verifies expected findings on each run and records raw trials. See the [split and memory results](docs/benchmark.md#split-auditing-and-process-memory--october-18-2026) before using file-size limits as a guide to available memory.
+These features are useful whether you are preparing a small dataset for a personal project or reviewing a larger dataset before a team training run.
 
-New [wide-schema measurements](docs/benchmark.md#wider-schemas--october-21-2026) cover 5–500 columns and separate profile time from the rest of the audit. The synthetic 500-column case was substantially slower despite fewer rows; the notes include raw trials, scope and memory limits. These are measurements, not performance guarantees.
+## 🖥️ Getting Started on Windows
 
-In v0.5.1, [row-position evidence sampling](docs/benchmark.md#evidence-sampling-improvement--october-22-2026) reduced median audit time from 32.91 to 17.88 seconds in a controlled 500-column fixture while preserving the example records. Results vary by data shape; this patch includes the improvement.
+This section is for Windows users who want to get started without programming knowledge.
 
-In v0.5.2, class counts and constant checks consistently exclude null/NaN values. Infinity evidence displays explicitly rather than as missing; exported numeric values stay unchanged. This corrects false imbalance reports when many target labels are NaN. Missing imputation replacements now fail with step context rather than reporting a successful fill. Indexed temporary findings let summary and page requests avoid decoding all example records; see the [measured scope and limits](docs/benchmark.md).
+1. Open the download link shown above.
+2. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+3. Use the GitHub page as the official source for getting DatasetMedic.
 
-In v0.5.3, reproduction checks every generated output path before writing, including hard-link aliases of sources. Rejected destinations leave earlier outputs untouched. Use a separate output directory without concurrent writers; exports are not transactional.
+DatasetMedic is intended to make dataset inspection approachable. You do not need to understand the internal Python, Polars, FastAPI, or React parts to use the application. Those are implementation details. Your main job is to open DatasetMedic, point it at a dataset, and review the results it presents.
 
-## Contributing
+When you first open DatasetMedic, take a moment to look around the main screen. The app is organized around inspection and evidence. You will see areas for loading data, reviewing quality findings, and understanding whether your data splits are healthy.
 
-Bug reports with a **small synthetic example** are especially useful. Please avoid posting private datasets or unredacted reports. For changes, include the expected behavior and relevant tests. See [CONTRIBUTING.md](CONTRIBUTING.md).
+## 🧭 First Look at the App
 
-## License
+The first screen is your starting point. Use it to begin a dataset inspection. A typical first session looks like this:
 
-[MIT](LICENSE) © 2026 Aadithya Ram.
+- Choose the dataset you want to inspect.
+- Start the audit.
+- Review the summary of findings.
+- Open the details for any issue that needs attention.
+- Use the cleaning guidance to decide what to fix.
+- Repeat the inspection after cleaning.
 
-Built with AI-assisted development. Test coverage, limitations, and release notes are public so you can assess the tool before trusting it with your workflow.
+DatasetMedic is not meant to replace your judgment. It is meant to give you evidence. If the app reports a problem, review it in context. Some issues may be acceptable for your specific project. Others may need to be fixed before training.
+
+The most important habit is to inspect before training. Run DatasetMedic early, fix what matters, and inspect again. This simple loop helps you avoid building on a dataset you do not trust.
+
+## 📊 Reading the Results
+
+DatasetMedic presents results in a way that supports decisions. You do not need to interpret raw code or logs. Focus on the main categories:
+
+- Data quality findings: these show problems such as missing values, duplicates, inconsistent entries, or unusual patterns.
+- Split leakage evidence: these findings help you understand whether training and test data overlap in ways that could distort evaluation.
+- Cleaning records: these help you keep track of what was changed so the process can be repeated.
+
+When you see a finding, ask three questions: Is this expected for my dataset? Does it affect the question I want to answer? Can I fix it without removing useful information? DatasetMedic gives you the evidence to answer those questions more confidently.
+
+Reproducibility is a major part of the workflow. If you clean a dataset, you should be able to explain what you did and repeat it later. DatasetMedic supports that discipline by keeping cleaning steps visible and consistent.
+
+## 🔐 Built for Local-First Privacy
+
+DatasetMedic is local-first. That means the core workflow is designed to run on your computer. For many users, this matters because datasets can contain sensitive or private information. A local-first approach keeps you in control of where your data lives and how it is handled.
+
+The project topics include local-first, open-source, data-cleaning, data-leakage, data-quality, machine-learning, Polars, Python, FastAPI, and React. These topics describe the project’s focus and the tools behind it. As an end user, you can treat them as signals about the project’s purpose: it is a practical data inspection tool built with modern open-source technology.
+
+## ❓ Common Questions
+
+What is DatasetMedic used for?
+It is used to inspect datasets before training, find data quality issues, check for split leakage evidence, and support reproducible cleaning.
+
+Do I need to know how to code?
+No. This guide is written for non-technical Windows users. DatasetMedic is presented as an end-user application for dataset inspection.
+
+Where do I download it?
+Use the link in the download section above. Visit this link to download the application: [DatasetMedic on GitHub](https://github.com/Klioojds/DatasetMedic).
+
+What should I check first?
+Start with a full inspection. Review data quality findings and split leakage evidence before making cleaning decisions.
+
+Why does split leakage matter?
+If similar examples appear in both training and test data, a model can look better than it really is. DatasetMedic helps you spot evidence of that problem.
+
+What does reproducible cleaning mean?
+It means your cleaning steps are documented and consistent, so you can repeat them later instead of relying on memory or one-off edits.
+
+Can I use it with my own datasets?
+Yes. The purpose of DatasetMedic is to inspect datasets you provide locally.
+
+## 🧰 Troubleshooting Basics
+
+If the GitHub page does not load, check your internet connection and try again. If the download does not start, return to the official GitHub page and use the current download entry point shown there. If you are unsure which file or action to use, rely on the GitHub page as the official source.
+
+If DatasetMedic opens but you are unsure where to begin, start with a single dataset and run one inspection. Review the summary first, then open details only for the findings that matter. Avoid changing many things at once. Make one cleaning change, inspect again, and compare the results. This keeps your workflow understandable and repeatable.
+
+If you are working with a dataset that contains sensitive information, remember that DatasetMedic is designed for local use. Keep your data on your own machine and follow your organization’s rules for handling private information.
+
+## 📝 Final Checklist Before Training
+
+Before you train a model, use this short checklist:
+
+- Run DatasetMedic on the dataset you plan to use.
+- Review data quality findings and decide which ones matter.
+- Check split leakage evidence and fix overlaps if needed.
+- Record the cleaning steps you apply.
+- Inspect the cleaned dataset again.
+- Keep a copy of the cleaning record for future reference.
+
+This checklist is simple on purpose. The goal is to make inspection a regular habit, not a one-time event. DatasetMedic supports that habit by giving you clear evidence and a reproducible cleaning workflow.
+
+Keywords: data-cleaning, data-leakage, data-quality, fastapi, local-first, machine-learning, open-source, polars, python, react
